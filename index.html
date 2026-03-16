@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трапеция PRO: Ансар и Дима</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f0f4f8; color: #1a202c; line-height: 1.6; }
+        
+        /* Крутая шапка с анимацией */
+        header { 
+            background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #1e40af, #1d4ed8);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+            color: white; padding: 60px 20px; text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        @keyframes gradient { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+
+        .container { max-width: 700px; margin: -40px auto 40px; padding: 20px; }
+        
+        .card { 
+            background: white; border-radius: 20px; padding: 30px; margin-bottom: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease;
+        }
+        .card:hover { transform: scale(1.02); }
+
+        h2 { color: #2563eb; border-left: 5px solid #f59e0b; padding-left: 15px; }
+
+        /* Формула как в учебнике */
+        .formula-box { background: #f8fafc; padding: 25px; border-radius: 15px; text-align: center; margin: 20px 0; border: 2px solid #cbd5e1; }
+        .math { font-size: 2.5rem; font-family: serif; display: inline-flex; align-items: center; }
+        .frac { display: inline-block; vertical-align: middle; margin: 0 10px; text-align: center; }
+        .num { border-bottom: 3px solid #1a202c; padding: 0 10px; }
+
+        /* Калькулятор */
+        .calc-area { background: #eff6ff; padding: 25px; border-radius: 15px; border: 2px solid #2563eb; text-align: center; }
+        input { width: 70px; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; margin: 5px; outline: none; }
+        button { background: #2563eb; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 16px; margin-top: 10px; }
+        button:hover { background: #1e40af; }
+        #result { margin-top: 20px; font-size: 1.5rem; font-weight: bold; color: #d97706; }
+
+        footer { background: #0f172a; color: white; text-align: center; padding: 50px 20px; }
+        .badge { display: inline-block; background: #f59e0b; color: #0f172a; padding: 8px 25px; border-radius: 50px; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📐 MASTER ТРАПЕЦИЯ</h1>
+    <p>Интерактивный проект Ансара и Димы • 8 "З" класс</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Что мы исследуем?</h2>
+        <p><b>Трапеция</b> — это не просто фигура из учебника. Это основа инженерной мысли. Мы изучили её свойства и создали инструмент для мгновенного расчета площади.</p>
+    </div>
+
+    <div class="card">
+        <h2>Математическая база</h2>
+        <div class="formula-box">
+            <div class="math">
+                S = <div class="frac"><div class="num">a + b</div><div>2</div></div> &sdot; h
+            </div>
+        </div>
+        <p>Где <b>a, b</b> — основания, <b>h</b> — высота. Сумма углов при боковой стороне всегда 180°.</p>
+    </div>
+
+    <div class="card">
+        <h2>Интерактивный расчет</h2>
+        <div class="calc-area">
+            <p>Введите данные для проверки:</p>
+            <input type="number" id="a" placeholder="a">
+            <input type="number" id="b" placeholder="b">
+            <input type="number" id="h" placeholder="h">
+            <br>
+            <button onclick="runCalc()">ВЫЧИСЛИТЬ ПЛОЩАДЬ</button>
+            <div id="result">Ожидание ввода...</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Где это применяется?</h2>
+        <p>🏗️ <b>Дамбы:</b> Сечение любой плотины — это трапеция, так как она лучше всего держит давление воды.</p>
+        <p>🏠 <b>Кровля:</b> Большинство современных крыш проектируются в форме трапеции для стока осадков.</p>
+        <p>🛰️ <b>Технологии:</b> Форма деталей в авиастроении для снижения сопротивления воздуха.</p>
+    </div>
+</div>
+
+<footer>
+    <p>Проект по геометрии • 2026</p>
+    <div class="badge">АВТОРЫ: АНСАР & ДИМА</div>
+</footer>
+
+<script>
+    function runCalc() {
+        let a = parseFloat(document.getElementById('a').value);
+        let b = parseFloat(document.getElementById('b').value);
+        let h = parseFloat(document.getElementById('h').value);
+        if (a > 0 && b > 0 && h > 0) {
+            let res = ((a + b) / 2) * h;
+            document.getElementById('result').innerHTML = "S = " + res.toFixed(2) + " см²";
+        } else {
+            document.getElementById('result').innerHTML = "Введите корректные числа!";
+        }
+    }
+</script>
+
+</body>
+</html>
